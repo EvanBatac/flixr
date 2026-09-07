@@ -32,19 +32,10 @@ export default function MovieCard({ movie }) {
           <h2 className="text-white font-semibold text-xs sm:text-sm line-clamp-1 group-hover:text-red-400 transition-colors">
             {movie.Title}
           </h2>
-
-          {movie.Genre && (
-            <p className="text-red-200/70 text-[11px] sm:text-xs mt-0.5 sm:mt-1 truncate">
-              {movie.Genre}
-            </p>
-          )}
         </div>
 
         <div className="flex justify-between items-center mt-3 pt-2 border-t border-slate-800/80 text-[11px] sm:text-xs text-red-200/80">
           <span>{movie.Year}</span>
-          <span className="font-medium text-amber-300 flex items-center gap-1">
-            ⭐ {movie.Rating}
-          </span>
         </div>
       </div>
     </Link>
