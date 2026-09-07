@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
-
+import { useFavorites } from "../context/FavoritesContext";
 export default function MovieCard({ movie }) {
+  const { addFavorite, removeFavorite, isFavorite } = useFavorites();
+  const favorited = isFavorite(movie.imdbID);
   return (
     <Link
       to={`/movie/${movie.imdbID}`}
@@ -16,12 +18,17 @@ export default function MovieCard({ movie }) {
 
         <button
           type="button"
-          aria-label="Favorite"
+          aria-label={favorited ? "Remove from favorites" : "Add to favorites"}
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
+            favorited ? removeFavorite(movie.imdbID) : addFavorite(movie);
           }}
-          className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-[#131b2e]/80 hover:bg-[#131b2e] backdrop-blur-xs rounded-full w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-red-500 text-base sm:text-xl transition-all shadow-md hover:scale-110 active:scale-95 cursor-pointer"
+          className={`absolute top-2 right-2 sm:top-3 sm:right-3 rounded-full w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-base sm:text-lg transition-all shadow-md hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-xs ${
+            favorited
+              ? "bg-red-500 text-white shadow-red-500/40"
+              : "bg-[#131b2e]/80 hover:bg-[#131b2e] text-red-500"
+          }`}
         >
           ♥
         </button>
